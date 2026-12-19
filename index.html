@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#172554">
+    <meta name="description" content="Application de gestion des présences des étudiants">
+
+    <title>Présence+ | Gestion des présences</title>
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- BARRE LATERALE -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">P+</div>
+                <div>
+                    <h2>Présence+</h2>
+                    <small>Gestion académique</small>
+                </div>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-title">MENU PRINCIPAL</p>
+
+                <button class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Tableau de bord
+                </button>
+
+                <button class="nav-link" data-page="etudiants">
+                    <span>♙</span> Étudiants
+                </button>
+
+                <button class="nav-link" data-page="cours">
+                    <span>▤</span> Cours
+                </button>
+
+                <button class="nav-link" data-page="seances">
+                    <span>◷</span> Séances
+                </button>
+
+                <button class="nav-link" data-page="appel">
+                    <span>✓</span> Faire l'appel
+                </button>
+
+                <p class="nav-title">SUIVI</p>
+
+                <button class="nav-link" data-page="assiduite">
+                    <span>▥</span> Assiduité
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator"></div>
+                <span>Application prête</span>
+            </div>
+
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h3 id="page-title">Tableau de bord</h3>
+                    <p id="current-date"></p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Administrateur</strong>
+                        <small>Gestion académique</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <div class="content">
+
+                <!-- TABLEAU DE BORD -->
+                <section class="page active" id="dashboard">
+
+                    <div class="welcome">
+                        <div>
+                            <h1>Bienvenue sur Présence+ 👋</h1>
+                            <p>Gérez facilement les présences de vos étudiants.</p>
+                        </div>
+
+                        <button class="primary-btn"
+                            onclick="showPage('appel')">
+                            + Faire l'appel
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <span class="stat-label">Étudiants</span>
+                            <h2 id="total-etudiants">0</h2>
+                            <p>Effectif enregistré</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <span class="stat-label">Cours</span>
+                            <h2 id="total-cours">0</h2>
+                            <p>Cours disponibles</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <span class="stat-label">Séances</span>
+                            <h2 id="total-seances">0</h2>
+                            <p>Séances enregistrées</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <span class="stat-label">Alertes</span>
+                            <h2 id="total-alertes">0</h2>
+                            <p>Étudiants sous 80 %</p>
+                        </article>
+
+                    </div>
+
+                    <div class="panel">
+                        <h3>Activité récente</h3>
+                        <p class="empty-message">
+                            Aucune séance enregistrée pour le moment.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- ETUDIANTS -->
+                <section class="page" id="etudiants">
+
+                    <div class="section-heading">
+                        <div>
+                            <h1>Gestion des étudiants</h1>
+                            <p>Consultez et gérez la liste des étudiants.</p>
+                        </div>
+
+                        <button class="primary-btn" id="btn-import">
+                            Importer CSV
+                        </button>
+
+                        <input
+                            type="file"
+                            id="csv-file"
+                            accept=".csv"
+                            hidden
+                        >
+                    </div>
+
+                    <div class="panel">
+
+                        <input
+                            type="text"
+                            id="search-etudiant"
+                            placeholder="Rechercher un étudiant..."
+                        >
+
+                        <div class="table-container">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Matricule</th>
+                                        <th>Nom</th>
+                                        <th>Prénom</th>
+                                        <th>Groupe</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="liste-etudiants">
+                                    <tr>
+                                        <td colspan="5">
+                                            Chargement des étudiants...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- FICHE INDIVIDUELLE -->
+                <section class="page" id="fiche-etudiant">
+
+                    <div class="section-heading">
+                        <div>
+                            <h1>Fiche de l'étudiant</h1>
+                            <p>Consultez les informations et le parcours de l'étudiant.</p>
+                        </div>
+
+                        <button
+                            class="primary-btn"
+                            id="btn-retour-etudiants"
+                            type="button"
+                        >
+                            ← Retour aux étudiants
+                        </button>
+                    </div>
+
+                    <div id="fiche-etudiant-contenu">
+
+                        <p class="empty-message">
+                            Sélectionnez un étudiant pour consulter sa fiche.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- COURS -->
+                <section class="page" id="cours">
+
+                    <div class="section-heading">
+                        <div>
+                            <h1>Gestion des cours</h1>
+                            <p>Consultez les cours enregistrés.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+
+                        <form id="form-cours">
+
+                            <input
+                                type="text"
+                                id="intitule-cours"
+                                placeholder="Intitulé du cours"
+                                required
+                            >
+
+                            <input
+                                type="text"
+                                id="enseignant-cours"
+                                placeholder="Nom de l'enseignant"
+                                required
+                            >
+
+                            <input
+                                type="number"
+                                id="volume-cours"
+                                placeholder="Volume horaire"
+                                min="1"
+                                required
+                            >
+
+                            <button class="primary-btn" type="submit">
+                                Ajouter le cours
+                            </button>
+
+                        </form>
+
+                        <div id="liste-cours"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- SEANCES -->
+                <section class="page" id="seances">
+
+                    <div class="section-heading">
+                        <div>
+                            <h1>Gestion des séances</h1>
+                            <p>Créez et consultez les séances de cours.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+
+                        <form id="form-seance">
+
+                            <select id="seance-cours" required>
+                                <option value="">Choisir un cours</option>
+                            </select>
+
+                            <input
+                                type="date"
+                                id="seance-date"
+                                required
+                            >
+
+                            <input
+                                type="time"
+                                id="seance-heure"
+                                required
+                            >
+
+                            <input
+                                type="number"
+                                id="seance-duree"
+                                placeholder="Durée en minutes"
+                                min="1"
+                                required
+                            >
+
+                            <input
+                                type="text"
+                                id="seance-theme"
+                                placeholder="Thème de la séance"
+                                required
+                            >
+
+                            <button class="primary-btn" type="submit">
+                                Créer la séance
+                            </button>
+
+                        </form>
+
+                        <div id="liste-seances"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- APPEL -->
+                <section class="page" id="appel">
+
+                    <div class="section-heading">
+                        <div>
+                            <h1>Faire l'appel</h1>
+                            <p>Gérez les présences et les absences de vos étudiants.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sélection de la séance -->
+                    <div class="panel appel-panel">
+
+                        <div class="appel-header">
+                            <div>
+                                <h2>Nouvel appel</h2>
+                                <p>Sélectionnez une séance pour afficher les étudiants.</p>
+                            </div>
+                            <span class="appel-icon">📋</span>
+                        </div>
+
+                        <div class="appel-selection">
+                            <label for="appel-seance">Séance à traiter</label>
+                            <select id="appel-seance">
+                                <option value="">Sélectionner une séance</option>
+                            </select>
+                        </div>
+
+                        <!-- Résumé des présences -->
+                        <div id="appel-resume" class="appel-resume"></div>
+
+                        <!-- Liste des étudiants -->
+                        <div class="appel-liste-container">
+
+                            <div class="appel-liste-header">
+                                <div>
+                                    <h3>Liste des étudiants</h3>
+                                    <p>Vérifiez le statut de chaque étudiant.</p>
+                                </div>
+                            </div>
+
+                            <div id="liste-appel">
+                                <p class="empty-message">
+                                    Sélectionnez une séance pour commencer l'appel.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Enregistrement -->
+                        <div class="appel-footer">
+                            <p>Vérifiez les statuts avant de valider l'appel.</p>
+
+                            <button
+                                class="primary-btn"
+                                id="btn-enregistrer-appel"
+                                type="button"
+                                disabled
+                            >
+                                <span>✓</span> Enregistrer l'appel
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ASSIDUITE -->
+                <section class="page" id="assiduite">
+
+                    <div class="section-heading">
+                        <div>
+                            <h1>Suivi de l'assiduité</h1>
+                            <p>Identifiez les étudiants sous le seuil de 80 %.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+
+                        <h3>Alertes d'assiduité</h3>
+
+                        <div id="liste-alertes">
+                            <p class="empty-message">
+                                Aucune alerte disponible.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

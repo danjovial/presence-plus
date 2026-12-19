@@ -1,0 +1,952 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #172554;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    padding-left: 10px;
+}
+
+.brand-icon {
+    background: #3b82f6;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand small {
+    color: #cbd5e1;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #94a3b8;
+    margin: 20px 10px 10px;
+}
+
+.nav-link {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    color: #cbd5e1;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #2563eb;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 5px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* CONTENU */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 85px;
+    background: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.topbar h3 {
+    font-size: 18px;
+}
+
+.topbar p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile strong,
+.user-profile small {
+    display: block;
+    font-size: 12px;
+}
+
+.user-profile small {
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.avatar {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 12px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.content {
+    padding: 30px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ACCUEIL */
+
+.welcome,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h1,
+.section-heading h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.welcome p,
+.section-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* BOUTONS */
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+/* STATISTIQUES */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 12px 0;
+    color: #1d4ed8;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.panel h3 {
+    margin-bottom: 20px;
+}
+
+.empty-message {
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+/* FORMULAIRES */
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+form button {
+    grid-column: 1 / -1;
+}
+
+/* TABLEAUX */
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+th {
+    color: #64748b;
+    background: #f8fafc;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .brand {
+        margin-bottom: 10px;
+    }
+
+    .navigation {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .nav-title,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .nav-link {
+        white-space: nowrap;
+        width: auto;
+        font-size: 12px;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card,
+    .panel {
+        padding: 15px;
+    }
+
+    .welcome,
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome h1,
+    .section-heading h1 {
+        font-size: 20px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   FAIRE L'APPEL - NOUVELLE INTERFACE
+======================================== */
+
+.appel-panel {
+    padding: 24px;
+}
+
+.appel-header,
+.appel-liste-header,
+.appel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.appel-header {
+    margin-bottom: 25px;
+}
+
+.appel-header h2,
+.appel-liste-header h3 {
+    margin: 0 0 6px;
+}
+
+.appel-header p,
+.appel-liste-header p,
+.appel-footer p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.appel-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eff6ff;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.appel-selection {
+    margin-bottom: 25px;
+}
+
+.appel-selection label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.appel-selection select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 15px;
+}
+
+.appel-resume {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.appel-liste-container {
+    margin-top: 15px;
+}
+
+.appel-liste-header {
+    margin-bottom: 15px;
+}
+
+.appel-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.appel-footer .primary-btn {
+    white-space: nowrap;
+}
+
+#liste-appel {
+    width: 100%;
+}
+
+#liste-appel .empty-message {
+    padding: 30px 15px;
+    text-align: center;
+    color: #64748b;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+    .appel-panel {
+        padding: 16px;
+    }
+
+    .appel-resume {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .appel-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .appel-footer .primary-btn {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   INTERFACE MODERNE - FAIRE L'APPEL
+======================================== */
+
+.appel-outils {
+    display: grid;
+    grid-template-columns: 1fr 180px auto;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.appel-outils input,
+.appel-outils select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.appel-tous-presents {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.appel-tous-presents:hover:not(:disabled) {
+    background: #bbf7d0;
+}
+
+.appel-tous-presents:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Liste des étudiants */
+
+.appel-etudiants {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.appel-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.appel-item:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.appel-item[hidden] {
+    display: none;
+}
+
+/* Identité */
+
+.appel-identite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 190px;
+}
+
+.appel-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.appel-informations {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.appel-nom {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.appel-matricule {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.appel-groupe {
+    color: #475569;
+    font-size: 12px;
+}
+
+/* Boutons de statut */
+
+.statut-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.statut-btn {
+    padding: 9px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.statut-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.statut-btn.selected.statut-present {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.statut-btn.selected.statut-absent {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.statut-btn.selected.statut-retard {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.statut-btn.selected.statut-excuse {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    color: #1e40af;
+}
+
+.statut-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Résumé */
+
+.appel-resume {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.resume-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+
+.resume-valeur {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.resume-titre {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.resume-present {
+    background: #f0fdf4;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.resume-absent {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.resume-retard {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.resume-excuse {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+
+/* Barre de progression */
+
+.appel-progression {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+}
+
+.appel-progression-texte {
+    margin-bottom: 8px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.appel-progress-bar {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e2e8f0;
+}
+
+.appel-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: #2563eb;
+    transition: width 0.25s ease;
+}
+
+.appel-verrouille {
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .appel-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .statut-buttons {
+        justify-content: flex-start;
+    }
+
+    .appel-outils {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .appel-tous-presents {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 550px) {
+    .appel-resume {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .appel-outils {
+        grid-template-columns: 1fr;
+    }
+
+    .appel-tous-presents {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .statut-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .statut-btn {
+        padding: 11px 7px;
+    }
+}
+
+/* ========================================
+   23. INTERFACE MODERNE DES ALERTES
+======================================== */
+
+#liste-alertes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+/* Carte individuelle */
+
+.alert-card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #ef4444;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.alert-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* En-tête */
+
+.alert-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.alert-identite {
+    min-width: 0;
+}
+
+.alert-nom {
+    color: #1e293b;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.alert-matricule {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Badge */
+
+.alert-badge {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Cours */
+
+.alert-cours {
+    color: #475569;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Taux */
+
+.alert-taux-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.alert-taux-label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.alert-taux {
+    color: #dc2626;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Barre de progression */
+
+.alert-progress-bar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.alert-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.alert-progress-fill.alert-danger {
+    background: #dc2626;
+}
+
+.alert-progress-fill.alert-warning {
+    background: #f59e0b;
+}
+
+/* Nombre de séances */
+
+.alert-seances {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* Avertissement */
+
+.alert-status {
+    display: block;
+    padding: 10px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    #liste-alertes {
+        grid-template-columns: 1fr;
+    }
+
+    .alert-card {
+        padding: 16px;
+    }
+}
